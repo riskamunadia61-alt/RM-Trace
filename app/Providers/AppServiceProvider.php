@@ -17,12 +17,14 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
-    /**
+   /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
-	\Illuminate\Support\Facades\URL::forceScheme('https');
+        if ($this->app->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
 
         RateLimiter::for('login', function (Request $request) {
             $email = strtolower($request->input('email', ''));
@@ -36,4 +38,3 @@ class AppServiceProvider extends ServiceProvider
                 });
         });
     }
-}
