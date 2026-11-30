@@ -22,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+	\Illuminate\Support\Facades\URL::forceScheme('https');
+
         RateLimiter::for('login', function (Request $request) {
             $email = strtolower($request->input('email', ''));
 
