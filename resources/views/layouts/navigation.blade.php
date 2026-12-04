@@ -25,20 +25,34 @@
     $inactiveMenu = 'text-slate-300 hover:bg-slate-800 hover:text-white';
 @endphp
 
-<aside class="w-64 h-screen bg-slate-900 text-white flex flex-col shrink-0 overflow-hidden">
+<aside
+    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    class="fixed inset-y-0 left-0 z-[1200] w-72 max-w-[85vw] lg:w-64 lg:static lg:translate-x-0 lg:h-screen bg-slate-900 text-white flex flex-col shrink-0 overflow-hidden transition-transform duration-200 ease-in-out shadow-2xl lg:shadow-none"
+>
 
     <!-- Logo: Tetap di Atas -->
-    <div class="flex-none px-6 py-7 border-b border-slate-700">
-        <a href="{{ route($dashboardRoute) }}" class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-500 to-sky-400 flex items-center justify-center text-xl font-bold">
+    <div class="flex-none px-5 py-6 lg:px-6 lg:py-7 border-b border-slate-700 flex items-center justify-between gap-3">
+        <a href="{{ route($dashboardRoute) }}" class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-500 to-sky-400 flex items-center justify-center text-xl font-bold shrink-0">
                 RM
             </div>
 
-            <div>
-                <h1 class="text-xl font-bold tracking-wide">RM Trace</h1>
-                <p class="text-xs text-slate-400">Logistics Management</p>
+            <div class="min-w-0">
+                <h1 class="text-xl font-bold tracking-wide truncate">RM Trace</h1>
+                <p class="text-xs text-slate-400 truncate">Logistics Management</p>
             </div>
         </a>
+
+        <button
+            type="button"
+            @click="sidebarOpen = false"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white shrink-0 transition"
+            aria-label="Tutup menu navigasi"
+        >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
     </div>
 
     <!-- Navigation: Scroll Mandiri -->
